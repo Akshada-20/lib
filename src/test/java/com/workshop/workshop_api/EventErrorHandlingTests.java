@@ -96,11 +96,43 @@ class EventErrorHandlingTests {
                 .andExpect(jsonPath("$.error").value("Event is full"));
     }
 
+    @Test
+    void unhandledExceptionReturns500WithoutLeakingInternalMessage() throws Exception {
+        MockMvc standalone = MockMvcBuilders.standaloneSetup(new FullEventDummyController())
+                .setControllerAdvice(new GlobalExceptionHandler())
+                .build();
+
+        standalone.perform(get("/test/boom"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.error").value("An unexpected error occurred"));
+    }
+
+    @Test
+    void malformedJsonReturns400WithoutLeakingDetails() throws Exception {
+        mockMvc.perform(post("/api/events")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{invalid json"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("Invalid request body"));
+    }
+
+    @Test
+    void invalidPathIdTypeReturns400() throws Exception {
+        mockMvc.perform(get("/api/events/not-a-number"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("Invalid parameter value for: id"));
+    }
+
     @RestController
     static class FullEventDummyController {
         @GetMapping("/test/full")
         public void full() {
             throw new EventFullException("Event is full");
+        }
+
+        @GetMapping("/test/boom")
+        public void boom() {
+            throw new IllegalStateException("internal database secret details");
         }
     }
 }

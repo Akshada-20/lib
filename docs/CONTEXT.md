@@ -1,0 +1,26 @@
+# Project Context
+
+- **Project Name:** Campus Events (`workshop-api` / `workshop-ui`)
+- **Project Purpose:** Full-stack campus event management and seat booking application allowing users to browse campus events, create events, book seats, and delete events.
+- **Target Users:** Campus students, event organizers, and workshop participants (unauthenticated public access in current scope).
+- **Core Modules:**
+  - `Event` domain model & JPA persistence (`com.workshop.workshop_api.model`, `repository`)
+  - `EventService` business logic & seat-booking concurrency control (`service`)
+  - `EventController` REST API (`controller`)
+  - Centralized exception handling (`exception`)
+  - CORS web configuration (`config`)
+  - React + Vite frontend (`workshop-ui/`)
+- **Technology Stack:**
+  - **Backend:** Java 21, Spring Boot 4.2.0 (`spring-boot-starter-webmvc`, `spring-boot-starter-data-jpa`, `spring-boot-starter-validation`), H2 Database (`jdbc:h2:mem:eventsdb`), Maven Wrapper (`mvnw`).
+  - **Frontend:** React 19, Vite 8, plain CSS (`workshop-ui`).
+- **Backend Architecture:** Layered MVC (`Controller -> Service -> Repository -> H2 Database`) with `@RestControllerAdvice` global error handling.
+- **Database:** H2 in-memory relational database (`eventsdb`), seeded via `src/main/resources/data.sql`.
+- **Authentication Strategy:** None (no user accounts or login flow in current frontend or backend).
+- **Authorization Strategy:** Public access to `/api/events/**`; browser access restricted by CORS (`http://localhost:5173` by default).
+- **Important Integrations:** None (standalone REST API consumed by `workshop-ui`).
+- **Current Implementation Status:** Core backend CRUD, seat booking, validation, global error handling, CORS, seed data, and React UI are implemented and under hardening/documentation.
+- **Current Development Phase:** Backend architecture alignment, documentation, hardening, and test verification.
+- **Important Constraints:**
+  - No separate PRD or architecture diagram exists in the repository; existing `workshop-ui` and backend code/tests are the source of truth.
+  - API base path must remain `/api/events` (required by `workshop-ui` and existing tests).
+  - Error JSON shape must remain `{"error": "<message>"}` (expected by `workshop-ui` and existing tests).

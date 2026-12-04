@@ -22,6 +22,8 @@ import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+import static org.hamcrest.Matchers.hasSize;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -44,6 +46,15 @@ class EventEndpointTests {
     @BeforeEach
     void setUp() {
         mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
+    }
+
+    @Test
+    void listEventsReturnsSeededEvents() throws Exception {
+        mockMvc.perform(get("/api/events"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(greaterThanOrEqualTo(6))))
+                .andExpect(jsonPath("$[0].id").exists())
+                .andExpect(jsonPath("$[0].title").isNotEmpty());
     }
 
     @Test
@@ -165,5 +176,50 @@ class EventEndpointTests {
         assertEquals(1, successCount.get());
         assertEquals(threadCount - 1, fullCount.get());
         assertEquals(1, eventService.findById(created.getId()).getRegistered());
+    }
+
+    @Test
+    void createEventForcesRegisteredToZeroAndTrimsFields() throws Exception {
+        String createBody = """
+                {
+                  "title": "  AI Study Jam  ",
+                  "venue": "  Room 302  ",
+                  "category": "  Tech  ",
+                  "capacity": 20,
+                  "registered": 15
+                }
+                """;
+
+        mockMvc.perform(post("/api/events")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(createBody))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.title").value("AI Study Jam"))
+                .andExpect(jsonPath("$.venue").value("Room 302"))
+                .andExpect(jsonPath("$.category").value("Tech"))
+                .andExpect(jsonPath("$.capacity").value(20))
+                .andExpect(jsonPath("$.registered").value(0));
+    }
+
+    @Test
+    void updateEventRejectsCapacityBelowRegisteredSeats() throws Exception {
+        Event created = eventService.create(new Event("Capacity Guard Event", "Hall 2", "Tech", 5));
+        eventService.bookSeat(created.getId());
+        eventService.bookSeat(created.getId());
+
+        String updateBody = """
+                {
+                  "title": "Capacity Guard Event",
+                  "venue": "Hall 2",
+                  "category": "Tech",
+                  "capacity": 1
+                }
+                """;
+
+        mockMvc.perform(put("/api/events/" + created.getId())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(updateBody))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("Capacity cannot be less than registered seats (2)"));
     }
 }

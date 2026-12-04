@@ -2,6 +2,8 @@ package com.workshop.workshop_api.exception;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -20,6 +22,8 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
     @ExceptionHandler(EventNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleEventNotFound(EventNotFoundException ex) {
         return errorResponse(HttpStatus.NOT_FOUND, ex.getMessage());
@@ -28,6 +32,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(EventFullException.class)
     public ResponseEntity<Map<String, String>> handleEventFull(EventFullException ex) {
         return errorResponse(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    @ExceptionHandler(InvalidEventOperationException.class)
+    public ResponseEntity<Map<String, String>> handleInvalidEventOperation(InvalidEventOperationException ex) {
+        return errorResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -54,19 +63,25 @@ public class GlobalExceptionHandler {
         return errorResponse(HttpStatus.BAD_REQUEST, message);
     }
 
-    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
-    public ResponseEntity<Map<String, String>> handleBadRequest(Exception ex) {
-        String message = ex.getMessage() != null ? ex.getMessage() : "Invalid request";
-        return errorResponse(HttpStatus.BAD_REQUEST, message);
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<Map<String, String>> handleUnreadableMessage(HttpMessageNotReadableException ex) {
+        return errorResponse(HttpStatus.BAD_REQUEST, "Invalid request body");
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, String>> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        return errorResponse(HttpStatus.BAD_REQUEST, "Invalid parameter value for: " + ex.getName());
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleGenericException(Exception ex) {
-        HttpStatusCode status = ex instanceof ErrorResponse errorResponse
-                ? errorResponse.getStatusCode()
-                : HttpStatus.INTERNAL_SERVER_ERROR;
-        String message = ex.getMessage() != null ? ex.getMessage() : "Unexpected error";
-        return errorResponse(status, message);
+        if (ex instanceof ErrorResponse errorResponse) {
+            HttpStatusCode status = errorResponse.getStatusCode();
+            String message = ex.getMessage() != null ? ex.getMessage() : "Request error";
+            return errorResponse(status, message);
+        }
+        log.error("Unhandled exception while processing request", ex);
+        return errorResponse(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred");
     }
 
     private ResponseEntity<Map<String, String>> errorResponse(HttpStatusCode status, String message) {
