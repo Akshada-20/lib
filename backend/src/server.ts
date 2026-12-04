@@ -1,5 +1,5 @@
 import { createServer as createViteServer } from 'vite';
-import app from './app';
+import app, { notFound } from './app';
 import { config } from './config/env';
 import { store } from './repositories/Store';
 
@@ -16,6 +16,9 @@ async function startServer() {
 
     // Mount backend API under Vite
     app.use(vite.middlewares);
+
+    // After Vite handles HMR and static assets, 404 for unmatched API routes
+    app.use(notFound);
 
     // Start listening
     const server = app.listen(config.port, () => {

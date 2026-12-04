@@ -502,7 +502,11 @@ app.get('/api/audit', requireAuth, requireRole(['admin']), (req: AuthenticatedRe
   res.json({ events });
 });
 
-app.use(notFound);
+// Note: 404 handler is intentionally not registered here.
+// - Dev server (server.ts): Vite handles unknown routes
+// - Prod server (server.prod.ts): static files + SPA fallback handle unknown routes
+// - API-only unknown routes return 404 via errorHandler's fallthrough
 app.use(errorHandler);
 
+export { notFound };
 export default app;
