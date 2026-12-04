@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #3D7A5A;
+  --color-on-accent: #FFFFFF;
+  --color-success: #2C6A4B;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #D8F3E3;
+  --color-on-success-container: #13422B;
+  --color-warning: #9A5B00;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFECD1;
+  --color-on-warning-container: #5C3400;
+
+  --color-light-primary: #322214;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #4A3728;
+  --color-light-on-primary-container: #FBDDC7;
+  --color-light-secondary: #2C6A4B;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #B0F1CA;
+  --color-light-on-secondary-container: #0E5134;
+  --color-light-tertiary: #16282B;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #2C3E41;
+  --color-light-on-tertiary-container: #D2E6EA;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FBF9F5;
+  --color-light-on-background: #1B1C1A;
+  --color-light-surface: #FBF9F5;
+  --color-light-surface-dim: #DBDAD6;
+  --color-light-surface-bright: #FBF9F5;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F5F3EF;
+  --color-light-surface-container: #F0EEEA;
+  --color-light-surface-container-high: #EAE8E4;
+  --color-light-surface-container-highest: #E4E2DE;
+  --color-light-on-surface: #1B1C1A;
+  --color-light-surface-variant: #EFE0D7;
+  --color-light-on-surface-variant: #4E453E;
+  --color-light-outline: #80756D;
+  --color-light-outline-variant: #D2C4BB;
+  --color-light-inverse-surface: #30312E;
+  --color-light-inverse-on-surface: #F2F0EC;
+  --color-light-inverse-primary: #DEC1AC;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-headline: "Fraunces", Georgia, serif;
+  --font-title: "Geologica", system-ui, sans-serif;
+  --font-body: "Geologica", system-ui, sans-serif;
+  --font-label: "Geologica", system-ui, sans-serif;
+  --font-sans: "Geologica", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.5px;
+    font-weight: 600;
+  }
+  .text-headline-lg {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.25px;
+    font-weight: 600;
+  }
+  .text-headline-md {
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.15px;
+    font-weight: 600;
+  }
+  .text-title-lg {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    font-weight: 500;
+  }
+  .text-label-md {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    font-weight: 500;
+  }
+  .text-label-sm {
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.3px;
+    font-weight: 500;
+  }
+  .text-mono-md {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0px;
+    font-weight: 500;
+  }
+  .text-mono-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .shadow-card {
+    box-shadow: 0 2px 10px -2px rgba(50, 34, 20, 0.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circulation Desk — Grantha Library System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7a9abfbcc40ac62c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#3D7A5A',
+        'on-accent': '#FFFFFF',
+        'success': '#2C6A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F3E3',
+        'on-success-container': '#13422B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFECD1',
+        'on-warning-container': '#5C3400',
+        'light-primary': '#322214',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A3728',
+        'light-on-primary-container': '#FBDDC7',
+        'light-secondary': '#2C6A4B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0F1CA',
+        'light-on-secondary-container': '#0E5134',
+        'light-tertiary': '#16282B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#2C3E41',
+        'light-on-tertiary-container': '#D2E6EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#F0EEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#EFE0D7',
+        'light-on-surface-variant': '#4E453E',
+        'light-outline': '#80756D',
+        'light-outline-variant': '#D2C4BB',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0EC',
+        'light-inverse-primary': '#DEC1AC',
+        'dark-primary': '#DEC1AC',
+        'dark-on-primary': '#3F2D1E',
+        'dark-primary-container': '#4A3728',
+        'dark-on-primary-container': '#BBA08C',
+        'dark-secondary': '#95D4AF',
+        'dark-on-secondary': '#003822',
+        'dark-secondary-container': '#0E5134',
+        'dark-on-secondary-container': '#84C39E',
+        'dark-tertiary': '#B6CACE',
+        'dark-on-tertiary': '#213336',
+        'dark-tertiary-container': '#2C3E41',
+        'dark-on-tertiary-container': '#95A9AC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#4E453E',
+        'dark-on-surface-variant': '#D2C4BB',
+        'dark-outline': '#9B8E86',
+        'dark-outline-variant': '#4E453E',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#705A49',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Geologica"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Geologica:wght@400;500;600&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Left Sidebar Rail (240px on desktop) — identical shell -->
+    <aside class="w-full lg:w-[240px] lg:shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 flex flex-col justify-between min-h-0 lg:min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_library</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">Grantha</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Academic Library</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="../staff-dashboard/StaffDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../circulation-desk/CirculationDesk.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Circulation Desk</span>
+          </a>
+          <a href="../catalogue-management/CatalogueManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Catalogue</span>
+          </a>
+          <a href="../member-management/MemberManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Members</span>
+          </a>
+          <a href="../reports/Reports.html" class="flex items-center justify-between px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assessment</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 px-1.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">23</span>
+            </span>
+          </a>
+          <a href="../admin-settings/AdminSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Library Policy</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+        <a href="../member-catalogue/MemberCatalogue.html" class="flex items-center justify-between px-2.5 py-1.5 rounded bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+          <span>Member Portal</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </a>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-full bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">MI</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Meera Iyer</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Head Librarian</span>
+            </div>
+          </div>
+          <a href="../login/Login.html" aria-label="Sign out" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">logout</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Context Bar — identical shell -->
+      <header class="bg-light-surface border-b border-light-outline-variant/60 px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="relative flex items-center w-full sm:max-w-md">
+          <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-outline absolute left-3 pointer-events-none">search</span>
+          <input type="search" aria-label="Search catalogue, ISBN, or member ID" placeholder="Search title, ISBN, copy ID, or member..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-4 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">02 Dec 2026 · Desk 01</span>
+          <a href="../circulation-desk/CirculationDesk.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">book_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">New Issue</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Page Title & Workflow Tabs -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-light-outline-variant/60 pb-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Circulation Desk</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Verify member eligibility, scan physical copy identifiers, and commit circulation transactions.</p>
+          </div>
+
+          <div role="tablist" aria-label="Circulation workflows" class="inline-flex p-1 rounded bg-light-surface-container-high gap-1 self-start sm:self-auto shrink-0">
+            <button role="tab" aria-selected="true" data-tab="issue" type="button" class="tab-btn whitespace-nowrap px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change">
+              Issue Copy
+            </button>
+            <button role="tab" aria-selected="false" data-tab="return" type="button" class="tab-btn whitespace-nowrap px-4 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              Record Return
+            </button>
+            <button role="tab" aria-selected="false" data-tab="renew" type="button" class="tab-btn whitespace-nowrap px-4 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              Renew Loan
+            </button>
+          </div>
+        </div>
+
+        <!-- Transaction Confirmation Banner (shown on commit) -->
+        <div id="confirmation-banner" role="status" class="hidden rounded-md border border-success/40 bg-success-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-on-success-container" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col">
+              <span id="confirmation-title" data-design-text-token="title-md" class="font-title text-title-md text-on-success-container">Transaction committed</span>
+              <span id="confirmation-detail" data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-container tabular-nums">Reference TXN-2026-9042 · Copy CPY-20419-B issued to Ananya Deshmukh until 16 Dec 2026.</span>
+            </div>
+          </div>
+          <button type="button" id="dismiss-banner" aria-label="Dismiss confirmation" class="text-on-success-container hover:opacity-80">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- TAB PANEL 1: ISSUE COPY -->
+        <section id="panel-issue" role="tabpanel" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <!-- Step 1: Member Verification -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">1. Verify Member</h2>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Eligible to Borrow</span>
+                </span>
+              </header>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Member ID or name</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-outline absolute left-3 pointer-events-none">person_search</span>
+                  <input type="search" value="MEM-2026-0418" placeholder="Enter Member ID, email, or full name..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-4 py-2.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+                </div>
+              </label>
+
+              <div class="rounded bg-light-surface-container-low p-gutter-md grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Selected Member</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ananya Deshmukh</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">B.Tech CSE · Sem 6</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Borrowing Limit</span>
+                  <span id="member-loan-count" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">2 of 4 active loans</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">2 slots remaining</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pending Fines</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0.00</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Account active</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 2: Physical Copy Lookup -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">2. Select Physical Copy</h2>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Copy Available</span>
+                </span>
+              </header>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Copy identifier or ISBN</span>
+                <input type="text" value="CPY-20419-B" placeholder="Scan or enter Copy ID (e.g. CPY-20419-B)" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+              </label>
+
+              <div class="rounded bg-light-surface-container-low p-gutter-md grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="sm:col-span-2 flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Title &amp; Author</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Clean Architecture: A Craftsman&#39;s Guide</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Robert C. Martin · ISBN <span class="font-mono">978-0134494166</span></span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Shelf &amp; Condition</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">Rack CS-04</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">Good · 3 of 5 copies free</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Column: Loan Summary & Commit -->
+          <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col gap-gutter-md">
+              <header>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Loan Summary</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Standard academic circulation policy v2.1</p>
+              </header>
+
+              <dl class="divide-y divide-light-outline-variant/40">
+                <div class="py-2.5 flex items-center justify-between">
+                  <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Issue Date</dt>
+                  <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">02 Dec 2026</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between">
+                  <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Loan Duration</dt>
+                  <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">14 days</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between">
+                  <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Due Date</dt>
+                  <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">16 Dec 2026</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between">
+                  <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Overdue Fine Rate</dt>
+                  <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹5.00 / day</dd>
+                </div>
+              </dl>
+
+              <footer class="flex flex-col gap-gutter-sm pt-2">
+                <button id="commit-issue-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Issue Copy</span>
+                </button>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Clear Form</span>
+                </button>
+              </footer>
+            </article>
+          </aside>
+        </section>
+
+        <!-- TAB PANEL 2: RECORD RETURN (hidden until selected) -->
+        <section id="panel-return" role="tabpanel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Locate Active Loan</h2>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container tabular-nums">
+                  <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">3 Days Overdue</span>
+                </span>
+              </header>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Copy identifier or Loan ID</span>
+                <input id="return-copy-input" type="text" value="CPY-10284-A" placeholder="Scan returned Copy ID..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <div class="rounded bg-light-surface-container-low p-gutter-md grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Book Title</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Introduction to Algorithms</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">LN-8841</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Borrower</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rohan Kulkarni</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">MEM-2026-0215</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Due Date</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-error tabular-nums">29 Nov 2026</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Issued 15 Nov 2026</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Physical condition on return</span>
+                <div class="grid grid-cols-3 gap-gutter-sm">
+                  <label class="flex items-center gap-2 p-3 rounded border border-light-primary bg-light-surface-container-low cursor-pointer">
+                    <input type="radio" name="condition" value="good" checked class="text-light-primary focus:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Good (Available)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+                    <input type="radio" name="condition" value="damaged" class="text-light-primary focus:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Damaged (Inspect)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+                    <input type="radio" name="condition" value="lost" class="text-light-primary focus:ring-light-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Reported Lost</span>
+                  </label>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col gap-gutter-md">
+              <header>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Return &amp; Fine Summary</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Calculated automatically under policy</p>
+              </header>
+              <dl class="divide-y divide-light-outline-variant/40">
+                <div class="py-2.5 flex items-center justify-between">
+                  <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Return Date</dt>
+                  <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">02 Dec 2026</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between">
+                  <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Overdue Days</dt>
+                  <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-error tabular-nums">3 days</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between">
+                  <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Calculated Fine</dt>
+                  <dd data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error tabular-nums">₹15.00</dd>
+                </div>
+              </dl>
+              <button id="commit-return-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Record Return</span>
+              </button>
+            </article>
+          </aside>
+        </section>
+
+        <!-- TAB PANEL 3: RENEW LOAN (hidden until selected) -->
+        <section id="panel-renew" role="tabpanel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Check Renewal Eligibility</h2>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Eligible (1 of 2 renewals left)</span>
+                </span>
+              </header>
+              <div class="rounded bg-light-surface-container-low p-gutter-md grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Active Loan</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Designing Data-Intensive Apps</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">CPY-30192-A</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Current Due Date</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">04 Dec 2026</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">No pending holds</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">New Due Date</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">18 Dec 2026</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">+14 days extended</span>
+                </div>
+              </div>
+              <footer class="flex justify-end">
+                <button id="commit-renew-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Renew Loan</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const panels = {
+        issue: document.getElementById('panel-issue'),
+        return: document.getElementById('panel-return'),
+        renew: document.getElementById('panel-renew')
+      };
+      const banner = document.getElementById('confirmation-banner');
+      const bannerTitle = document.getElementById('confirmation-title');
+      const bannerDetail = document.getElementById('confirmation-detail');
+
+      function activateTab(tabName) {
+        tabButtons.forEach((btn) => {
+          const isMatch = btn.dataset.tab === tabName;
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            btn.className = 'tab-btn whitespace-nowrap px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change';
+          } else {
+            btn.className = 'tab-btn whitespace-nowrap px-4 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change';
+          }
+        });
+        Object.keys(panels).forEach((key) => {
+          panels[key].classList.toggle('hidden', key !== tabName);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('tab') && panels[params.get('tab')]) {
+        activateTab(params.get('tab'));
+      }
+      if (params.get('copy')) {
+        const copyInput = document.getElementById('return-copy-input');
+        if (copyInput) copyInput.value = params.get('copy');
+      }
+
+      document.getElementById('commit-issue-btn').addEventListener('click', () => {
+        bannerTitle.textContent = 'Loan issued successfully';
+        bannerDetail.textContent = 'Reference TXN-2026-9042 · Copy CPY-20419-B issued to Ananya Deshmukh until 16 Dec 2026.';
+        banner.classList.remove('hidden');
+        const countEl = document.getElementById('member-loan-count');
+        if (countEl) countEl.textContent = '3 of 4 active loans';
+      });
+
+      document.getElementById('commit-return-btn').addEventListener('click', () => {
+        bannerTitle.textContent = 'Return recorded and loan closed';
+        bannerDetail.textContent = 'Reference TXN-2026-9043 · Copy CPY-10284-A returned with ₹15.00 overdue fine.';
+        banner.classList.remove('hidden');
+      });
+
+      document.getElementById('commit-renew-btn').addEventListener('click', () => {
+        bannerTitle.textContent = 'Loan renewed for 14 days';
+        bannerDetail.textContent = 'Reference TXN-2026-9044 · Copy CPY-30192-A due date updated to 18 Dec 2026.';
+        banner.classList.remove('hidden');
+      });
+
+      document.getElementById('dismiss-banner').addEventListener('click', () => {
+        banner.classList.add('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

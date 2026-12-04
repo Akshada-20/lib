@@ -1,0 +1,6 @@
+{
+  "name": "Grantha Library System",
+  "description": "Central academic library management system for catalogue inventory, member records, book circulation, overdue fines, operational reporting, and audit logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

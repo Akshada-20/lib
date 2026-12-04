@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Catalogue — Grantha Library System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7a9abfbcc40ac62c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#3D7A5A',
+        'on-accent': '#FFFFFF',
+        'success': '#2C6A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F3E3',
+        'on-success-container': '#13422B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFECD1',
+        'on-warning-container': '#5C3400',
+        'light-primary': '#322214',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A3728',
+        'light-on-primary-container': '#FBDDC7',
+        'light-secondary': '#2C6A4B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0F1CA',
+        'light-on-secondary-container': '#0E5134',
+        'light-tertiary': '#16282B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#2C3E41',
+        'light-on-tertiary-container': '#D2E6EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#F0EEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#EFE0D7',
+        'light-on-surface-variant': '#4E453E',
+        'light-outline': '#80756D',
+        'light-outline-variant': '#D2C4BB',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0EC',
+        'light-inverse-primary': '#DEC1AC',
+        'dark-primary': '#DEC1AC',
+        'dark-on-primary': '#3F2D1E',
+        'dark-primary-container': '#4A3728',
+        'dark-on-primary-container': '#BBA08C',
+        'dark-secondary': '#95D4AF',
+        'dark-on-secondary': '#003822',
+        'dark-secondary-container': '#0E5134',
+        'dark-on-secondary-container': '#84C39E',
+        'dark-tertiary': '#B6CACE',
+        'dark-on-tertiary': '#213336',
+        'dark-tertiary-container': '#2C3E41',
+        'dark-on-tertiary-container': '#95A9AC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#4E453E',
+        'dark-on-surface-variant': '#D2C4BB',
+        'dark-outline': '#9B8E86',
+        'dark-outline-variant': '#4E453E',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#705A49',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Geologica"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Geologica:wght@400;500;600&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Member Portal Top Navigation Shell -->
+    <header class="bg-light-surface-container-low border-b border-light-outline-variant/60 px-gutter-lg py-gutter-md">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../member-catalogue/MemberCatalogue.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_library</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">Grantha</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Member Portal</span>
+            </div>
+          </a>
+
+          <nav aria-label="Member navigation" class="flex items-center gap-gutter-sm">
+            <a href="../member-catalogue/MemberCatalogue.html" aria-current="page" class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+              Catalogue
+            </a>
+            <a href="../my-loans/MyLoans.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              My Loans
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-full bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">AD</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Ananya Deshmukh</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">MEM-2026-0418</span>
+            </div>
+          </div>
+          <a href="../staff-dashboard/StaffDashboard.html" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            Staff Desk
+          </a>
+          <a href="../login/Login.html" aria-label="Sign out" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">logout</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Search & Filter Hero -->
+      <section class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Library Catalogue</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Search physical books by title, author, ISBN, or subject category and check live shelf availability.</p>
+          </div>
+          <span id="results-count" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">Showing 6 titles</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <div class="md:col-span-8 relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-outline absolute left-3 pointer-events-none">search</span>
+            <input id="catalogue-search" type="search" aria-label="Search catalogue by title, author, or ISBN" placeholder="Search title, author, or ISBN (e.g. Clean Architecture, Cormen, 978-0134494166)..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-4 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+          </div>
+          <div class="md:col-span-4">
+            <select id="category-filter" aria-label="Filter by category" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="all">All Categories</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Economics">Economics</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalogue Grid -->
+      <section id="catalogue-grid" aria-label="Catalogue titles" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+        <article data-title="clean architecture robert martin 978-0134494166" data-category="Computer Science" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalogue-card h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Computer Science</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">3 of 5 available</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Clean Architecture: A Craftsman&#39;s Guide</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Robert C. Martin · Pearson</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ISBN 978-0134494166 · Rack CS-04</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between">
+            <a href="../book-detail/BookDetail.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+              <span>View Title &amp; Copies</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-title="designing data-intensive applications martin kleppmann 978-1449373320" data-category="Computer Science" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalogue-card h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Computer Science</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">2 of 4 available</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Designing Data-Intensive Applications</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Martin Kleppmann · O&#39;Reilly Media</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ISBN 978-1449373320 · Rack CS-08</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between">
+            <a href="../book-detail/BookDetail.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+              <span>View Title &amp; Copies</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-title="introduction to algorithms thomas cormen 978-0262046305" data-category="Computer Science" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalogue-card h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Computer Science</span>
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-error" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">0 of 6 available</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Introduction to Algorithms (4th Ed.)</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Thomas H. Cormen · MIT Press</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ISBN 978-0262046305 · Rack CS-01</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between">
+            <a href="../book-detail/BookDetail.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+              <span>View Title &amp; Copies</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-title="modern control engineering katsuhiko ogata 978-0136156734" data-category="Engineering" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalogue-card h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Engineering</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">4 of 5 available</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Modern Control Engineering</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Katsuhiko Ogata · Prentice Hall</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ISBN 978-0136156734 · Rack EE-12</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between">
+            <a href="../book-detail/BookDetail.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+              <span>View Title &amp; Copies</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-title="linear algebra done right sheldon axler 978-3031410253" data-category="Mathematics" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalogue-card h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mathematics</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">2 of 3 available</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Linear Algebra Done Right</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sheldon Axler · Springer</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ISBN 978-3031410253 · Rack MA-03</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between">
+            <a href="../book-detail/BookDetail.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+              <span>View Title &amp; Copies</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-title="principles of economics gregory mankiw 978-0357722718" data-category="Economics" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalogue-card h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant/40 p-gutter-lg shadow-[0_2px_10px_-2px_rgba(50,34,20,0.06)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Economics</span>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">1 of 4 available</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Principles of Economics</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">N. Gregory Mankiw · Cengage</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ISBN 978-0357722718 · Rack EC-07</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between">
+            <a href="../book-detail/BookDetail.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+              <span>View Title &amp; Copies</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden rounded-md border border-light-outline-variant/60 bg-light-surface-container-lowest p-gutter-xl text-center flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[32px] text-light-outline" aria-hidden="true">search_off</span>
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">No matching titles found</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Try clearing your category filter or searching by author or ISBN.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('catalogue-search');
+      const categorySelect = document.getElementById('category-filter');
+      const cards = document.querySelectorAll('.catalogue-card');
+      const countEl = document.getElementById('results-count');
+      const emptyEl = document.getElementById('empty-state');
+
+      function filterCatalogue() {
+        const q = searchInput.value.trim().toLowerCase();
+        const cat = categorySelect.value;
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const matchesQuery = !q || card.dataset.title.includes(q);
+          const matchesCat = cat === 'all' || card.dataset.category === cat;
+          const show = matchesQuery && matchesCat;
+          card.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+
+        countEl.textContent = `Showing ${visible} ${visible === 1 ? 'title' : 'titles'}`;
+        emptyEl.classList.toggle('hidden', visible > 0);
+        emptyEl.classList.toggle('flex', visible === 0);
+      }
+
+      searchInput.addEventListener('input', filterCatalogue);
+      categorySelect.addEventListener('change', filterCatalogue);
+    })();
+  </script>
+
+
+</body></html>

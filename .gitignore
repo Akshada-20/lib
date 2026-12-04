@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
@@ -36,3 +37,15 @@ build/
 .env
 .env.*
 !.env.example
+=======
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+data/
+
+>>>>>>> 8696842 (feat: initialize Grantha library management system application and design files)
